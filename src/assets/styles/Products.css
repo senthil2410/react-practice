@@ -1,0 +1,68 @@
+*
+{
+    box-sizing: border-box;
+}
+
+.navbar
+{
+    display: flex;
+    justify-content: space-between;
+    margin: 10px;
+    background-color: rgb(51, 41, 29);
+
+}
+.navbar h2{
+    color: white;
+    font-weight: bold;
+    margin: 10px;
+}
+
+
+.navbar .search
+{
+   margin:10px;
+   border-radius: 5px;
+}
+
+.navbar .cardbutton
+{
+    padding: 10px;
+    width: 100px;
+    margin: 10px;
+    border-radius: 5px;
+}
+
+
+.product-list-container
+{
+    position:relative;
+    display: grid;
+    grid-template-columns:repeat(3,auto);
+    gap: 10px;
+}
+
+.product-list-content
+{
+    background-color: antiquewhite;
+}
+
+.product-list-content h2
+{
+  text-align: center;
+}
+
+.product-list-content img 
+{
+      width: 300px;
+      height: 300px;
+      object-fit: cover; 
+      padding: 10px;
+}
+.product-list-content button
+{
+    padding: 10px;
+    width: 100px;
+    margin: 10px;
+}
+
+
