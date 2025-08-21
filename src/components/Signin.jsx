@@ -55,6 +55,24 @@ const Signin=()=>
                 confirmPassword:"Password do not match"
             }))
         }
+         
+        const users=localStorage.getItem('users')
+       
+        const userEmail=users?JSON.parse(users):[]
+
+        const newEmail={email:user.email,password:user.password}
+        
+        const existing=userEmail.find((existinguser)=>existinguser===newEmail.email);
+
+         console.log(existing);
+        if(existing)
+        {
+            console.error("Email already exists");
+            return;
+        }
+       userEmail.push(newEmail);
+
+       localStorage.setItem('users',JSON.stringify(userEmail))
 
         console.log("form is submitted");
     }
