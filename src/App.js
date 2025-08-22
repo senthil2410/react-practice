@@ -12,6 +12,10 @@ import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 import Performance from "./components/Profiler/Profiler";
 import ImageScroller from "./components/AccessingDom/ImageScroller";
 import ErrorDom from "./components/AccessingDom/ErrorDom";
+import FileSubmit from "./components/Uncontrolled/FileSubmit";
+import CustomElement from "./components/CustomHtmlElement/CustomElement";
+import ChatApp from "./components/Hooks/ChatApp";
+import Todo from "./components/Hooks/Todo";
 
 
 const Signin=lazy(()=>import("./components/Signin"));
@@ -36,6 +40,10 @@ const App=()=>
            <Route path="/profiler" element={<Performance />} />
            <Route path="/useref" element={<ImageScroller />} />
            <Route path="/errordom" element={<ErrorDom />} />
+           <Route path="/uncontrolled" element={<FileSubmit />} />
+           <Route path="/customelement" element={<CustomElement />} />
+           <Route path="/uselayout" element={<ChatApp />} />
+           <Route path="/usereducer" element={<Todo />} />
         </Routes>
         </Suspense>
            
