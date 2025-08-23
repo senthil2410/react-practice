@@ -13,6 +13,11 @@ const Products=()=>
      const [search,setSearch]=useState('');
      const {addtoCard}=useContext(CardContext)
      const [cartOpen,setcartOpen]=useState(false);
+     const [addproduct,setAddProduct]=useState(
+        {title:"",
+         price:""
+        }
+     );
 
     useEffect(()=>
     {
@@ -47,6 +52,33 @@ const Products=()=>
           setSearch(searchterm)
     }
 
+    const handleProduct=()=>
+    {
+        const updateProduct=
+        {
+            title:addproduct.title,
+            price:addproduct.price
+        }
+        console.log("hello");
+        
+        fetch('https://fakestoreapi.com/products',
+            {
+            method: 'POST',
+
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updateProduct),
+           })
+        .then(res => res.json())
+
+        .then(data => {
+            alert('product data updated');
+            setProducts([...products,data]);
+        })
+        .catch(console.error); 
+
+    };
+        
+
     const filteredProducts=products.filter((product)=>
     (
         product.title.toLowerCase().includes(search.toLowerCase())
@@ -79,8 +111,25 @@ const Products=()=>
             ):
             <h2>No products found</h2>
            }
+            </div>
                    
-        </div>
+     
+
+           <div className="add-product">
+              <input
+                type="text"
+                placeholder="Enter the product"
+                value={addproduct.title}
+                onChange={e => setAddProduct({ ...addproduct, title: e.target.value })}
+            />
+            <input
+                type="number"
+                placeholder="Enter the Price"
+                value={addproduct.price}
+                onChange={e => setAddProduct({ ...addproduct, price: e.target.value })}
+            />
+            <button type="button" onClick={handleProduct}>Add-product</button>        
+             </div>
         </>
     );
 }
