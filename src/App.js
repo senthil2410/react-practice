@@ -16,6 +16,9 @@ import FileSubmit from "./components/Uncontrolled/FileSubmit";
 import CustomElement from "./components/CustomHtmlElement/CustomElement";
 import ChatApp from "./components/Hooks/ChatApp";
 import Todo from "./components/Hooks/Todo";
+import SearchProduct from "./components/Hooks/SearchProduct";
+import AuthRoutes from "./AuthRoutes";
+import DisplayProduct from "./components/HigherOrder/DisplayProduct";
 
 
 const Signin=lazy(()=>import("./components/Signin"));
@@ -29,6 +32,7 @@ const App=()=>
          <CardProvider>
         <Suspense fallback={<h1>Loading page....</h1>}>
         <Routes>
+           <Route path="/*" element={<AuthRoutes />} />
            <Route path="/signup" element={<Signin />}/>
            <Route path="/product" element={<Products />}/>
            <Route path="/productdetail" element={<ProductDetails />}/>
@@ -44,6 +48,8 @@ const App=()=>
            <Route path="/customelement" element={<CustomElement />} />
            <Route path="/uselayout" element={<ChatApp />} />
            <Route path="/usereducer" element={<Todo />} />
+           <Route path="/usetransition" element={<SearchProduct />} />
+           <Route path="/higherorder" element={<DisplayProduct />} />
         </Routes>
         </Suspense>
            
