@@ -19,6 +19,13 @@ import Todo from "./components/Hooks/Todo";
 import SearchProduct from "./components/Hooks/SearchProduct";
 import AuthRoutes from "./AuthRoutes";
 import DisplayProduct from "./components/HigherOrder/DisplayProduct";
+import Child from "./components/ChildandParent/Child";
+import Parent from "./components/ChildandParent/Parent";
+import AppLayout from "./AppLayout";
+import LoginTime from "./components/Hooks/LoginTime";
+import ErrorChecking from "./components/ErrorBoundary/ErrorChecking";
+import FilteredProduct from "./components/Hooks/FilterProduct";
+import OptimisticList from "./components/Hooks/OptimisticHook";
 
 
 const Signin=lazy(()=>import("./components/Signin"));
@@ -32,6 +39,7 @@ const App=()=>
          <CardProvider>
         <Suspense fallback={<h1>Loading page....</h1>}>
         <Routes>
+           <Route element={<AppLayout />}>
            <Route path="/*" element={<AuthRoutes />} />
            <Route path="/signup" element={<Signin />}/>
            <Route path="/product" element={<Products />}/>
@@ -50,6 +58,12 @@ const App=()=>
            <Route path="/usereducer" element={<Todo />} />
            <Route path="/usetransition" element={<SearchProduct />} />
            <Route path="/higherorder" element={<DisplayProduct />} />
+           <Route path="/liftstate" element={<Parent />} />
+           <Route path="/useeffect/logintime" element={<LoginTime />} />
+           <Route path="/errorboundry" element={<ErrorChecking />} />
+           <Route path="/usedefer" element={<FilteredProduct />} />
+           <Route path="useoptimistic" element={<OptimisticList />}/>
+           </Route>
         </Routes>
         </Suspense>
            
