@@ -1,6 +1,7 @@
 import React, { useContext, useState } from "react";
 import AuthContext from "./components/context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { ThemeContext } from "./components/context/ThemeContext";
 
 const Login=()=>
 {
@@ -16,6 +17,7 @@ const Login=()=>
         const {login}=useContext(AuthContext);
         const navigate=useNavigate();
 
+        const {theme,toggleTheme}=useContext(ThemeContext);
 
     const handleChange=(event)=>{
        const{name,value}=event.target;
@@ -45,7 +47,8 @@ const Login=()=>
 
   return(
 
-    <div>
+    <div style={{backgroundColor:theme==="dark" ?"black":"white",color:theme==="dark"?"white":"black",height:"100vh"}}>
+        <button type="button" onClick={toggleTheme}>theme</button>
         <form onSubmit={handleSubmit}>
          {formdata.map((form) => (
             <input name={form.name}

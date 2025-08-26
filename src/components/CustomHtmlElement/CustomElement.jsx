@@ -2,8 +2,6 @@ import React from "react";
 import "./count-character.js"
 const CustomElement=()=>
 {
-    
-
     return (
     <>
     <input  type="text" id="count-character"></input>

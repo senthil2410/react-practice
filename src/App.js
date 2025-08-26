@@ -26,6 +26,12 @@ import LoginTime from "./components/Hooks/LoginTime";
 import ErrorChecking from "./components/ErrorBoundary/ErrorChecking";
 import FilteredProduct from "./components/Hooks/FilterProduct";
 import OptimisticList from "./components/Hooks/OptimisticHook";
+import Axios from "./components/Axios";
+import UncontrolledForm from "./components/Uncontrolled/UncontrolledForm";
+import AlertBox from "./components/Portals/AlertBox";
+import UserDetails from "./components/Hooks/Paramshook/UserDetails";
+import User from "./components/Hooks/Paramshook/User";
+import Transitionhook from "./components/Hooks/Transitionhook";
 
 
 const Signin=lazy(()=>import("./components/Signin"));
@@ -53,6 +59,7 @@ const App=()=>
            <Route path="/useref" element={<ImageScroller />} />
            <Route path="/errordom" element={<ErrorDom />} />
            <Route path="/uncontrolled" element={<FileSubmit />} />
+           <Route path="/uncontrolledform" element={<UncontrolledForm />} />
            <Route path="/customelement" element={<CustomElement />} />
            <Route path="/uselayout" element={<ChatApp />} />
            <Route path="/usereducer" element={<Todo />} />
@@ -63,6 +70,11 @@ const App=()=>
            <Route path="/errorboundry" element={<ErrorChecking />} />
            <Route path="/usedefer" element={<FilteredProduct />} />
            <Route path="useoptimistic" element={<OptimisticList />}/>
+           <Route path="/axios" element={<Axios />} />
+           <Route path="/modal/alert"  element={<AlertBox />} />
+           <Route path="/user" element={<User />} />
+           <Route path="/userdetails/:id" element={<UserDetails />}/>
+           <Route path="/usetransitions" element={<Transitionhook />} />
            </Route>
         </Routes>
         </Suspense>
