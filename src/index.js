@@ -1,6 +1,8 @@
 import React, { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { Provider } from "react-redux";
+import Store from "./components/Redux/Store";
 const container=document.getElementById('root',
     { identifierPrefix: 'first-app'}
 );
@@ -9,7 +11,9 @@ const root = createRoot(container, { identifierPrefix: 'first-app ' });
 
 root.render(
  <StrictMode>
-    <App />
+   <Provider store={Store}>
+     <App />
+  </Provider>
 </StrictMode>
 );
 
