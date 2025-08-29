@@ -32,7 +32,9 @@ import AlertBox from "./components/Portals/AlertBox";
 import UserDetails from "./components/Hooks/Paramshook/UserDetails";
 import User from "./components/Hooks/Paramshook/User";
 import Transitionhook from "./components/Hooks/Transitionhook";
-import Todos from "./components/Redux/Todos";
+import Todos from "./components/ReduxToolkit/Todos/Todos";
+import Counter from "./components/ReduxToolkit/Counter/Counter";
+import Users from "./components/ReduxToolkit/Users/Users";
 
 const Signin = lazy(() => import("./components/Signin"));
 const Products = lazy(() => import("./components/Products"));
@@ -81,6 +83,8 @@ const App = () => {
               <Route path="/userdetails/:id" element={<UserDetails />} />
               <Route path="/usetransitions" element={<Transitionhook />} />
               <Route path="/todo/redux" element={<Todos />} />
+              <Route path="/counter/redux" element={<Counter />} />
+              <Route path="/user/redux" element={<Users />} />
             </Route>
           </Routes>
         </Suspense>
