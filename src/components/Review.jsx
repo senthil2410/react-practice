@@ -21,8 +21,8 @@ const Review = () => {
     {
       ...prev,
       [name]:value
-    })
-    )
+    }))
+    
    }
 
     const handleName=(e)=>

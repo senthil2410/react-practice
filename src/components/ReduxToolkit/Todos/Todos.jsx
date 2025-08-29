@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addTodo, updateTodo, deleteTodo, toggleTodo } from "./TodoSlice";
 
-
 const Todos = () => {
   const [text, setText] = useState("");
   const [editingId, setEditingId] = useState(null);
@@ -26,14 +25,12 @@ const Todos = () => {
     setText("");
   };
 
-  const handleEdit = (todo) => 
-  {
+  const handleEdit = (todo) => {
     setEditingId(todo.id);
     setEdit(todo.activity);
   };
 
-  const handleUpdate = () => 
-    {
+  const handleUpdate = () => {
     if (edit.trim() === "") {
       return;
     }
@@ -42,8 +39,7 @@ const Todos = () => {
       updateTodo({
         id: editingId,
         activity: edit,
-        isCompleted:
-          todos.find((t) => t.id === editingId)?.isCompleted || false,
+        isCompleted: todos.find((t) => t.id === editingId)?.isCompleted,
       })
     );
 
@@ -51,11 +47,10 @@ const Todos = () => {
     setEdit("");
   };
 
-  const cancelEdit = () => 
-    {
+  const cancelEdit = () => {
     setEditingId(null);
     setEdit("");
-   };
+  };
 
   return (
     <div>
@@ -95,12 +90,16 @@ const Todos = () => {
                 </span>
                 <button onClick={() => handleEdit(todo)}>Edit</button>
 
-                <button onClick={() => dispatch(toggleTodo({ id: todo.id }))}>Complete</button>
+                <button onClick={() => dispatch(toggleTodo({ id: todo.id }))}>
+                  Complete
+                </button>
 
-                <button onClick={() => dispatch(deleteTodo({ id: todo.id }))}>Delete</button>
+                <button onClick={() => dispatch(deleteTodo({ id: todo.id }))}>
+                  Delete
+                </button>
               </div>
             )}
-        </li>
+          </li>
         ))}
       </ul>
     </div>
