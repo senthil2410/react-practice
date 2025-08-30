@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-//import { addUser, deleteUser, editUser } from "./UserSlice";
-import { addUser,deleteUser,editUser } from "../../Redux/UserRedux/UserCreators";
+import { addUser, deleteUser, editUser } from "./UserSlice";
+//import { addUser,deleteUser,editUser } from "../../Redux/UserRedux/UserCreators";
 
 const Users = () => {
   const [user, setUser] = useState({
