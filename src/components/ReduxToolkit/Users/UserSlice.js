@@ -1,7 +1,7 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const UserSlice = createSlice({
-  name: "users",
+  name: 'users',
   initialState: {
     usersDetails: [],
   },
@@ -10,13 +10,16 @@ const UserSlice = createSlice({
       state.usersDetails.push(action.payload);
     },
     editUser: (state, action) => {
-      state.usersDetails = state.usersDetails.map((user) =>user.id === action.payload.id
+      state.usersDetails = state.usersDetails.map((user) =>
+        user.id === action.payload.id
           ? { ...user, ...action.payload.user }
           : user
       );
     },
     deleteUser: (state, action) => {
-      state.usersDetails = state.usersDetails.filter((user) => user.id !== action.payload.id);
+      state.usersDetails = state.usersDetails.filter(
+        (user) => user.id !== action.payload.id
+      );
     },
   },
 });

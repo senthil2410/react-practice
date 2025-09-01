@@ -1,4 +1,4 @@
-import { INCREMENT, DECREMENT, RESET } from "./ActionTypes";
+import { INCREMENT, DECREMENT, RESET } from './ActionTypes';
 
 const initialState = {
   count: 0,

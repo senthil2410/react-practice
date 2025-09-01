@@ -1,14 +1,19 @@
-import React from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { addItem, cartSelectors, deleteItem, selectItemCount } from "./CardSlice";
-import { useState } from "react";
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  addItem,
+  cartSelectors,
+  deleteItem,
+  selectItemCount,
+} from './CardSlice';
+import { useState } from 'react';
 
 const Card = () => {
   const dispatch = useDispatch();
   const items = useSelector(cartSelectors.selectAll);
-  const totalItems=useSelector(selectItemCount)
+  const totalItems = useSelector(selectItemCount);
 
-  const [name, setName] = useState("");
+  const [name, setName] = useState('');
   const [price, setPrice] = useState(0);
 
   const handleAdd = () => {
@@ -20,7 +25,7 @@ const Card = () => {
           price: parseFloat(price),
         })
       );
-      setName("");
+      setName('');
       setPrice(0);
     }
   };

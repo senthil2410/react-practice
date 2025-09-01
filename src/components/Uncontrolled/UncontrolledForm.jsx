@@ -1,40 +1,33 @@
-import React, { useRef } from "react";
+import { useRef } from 'react';
 
-const UncontrolledForm=()=>
-{
-   const emailref=useRef();
+const UncontrolledForm = () => {
+  const emailref = useRef();
 
-   const handleSubmitWithoutRef=(e)=>
-   {
-      e.preventDefault();
-      console.log(e.target.elements.name.value);
-      alert(e.target.elements.name.value);
-      
-   }
-   
-   const handleSubmitWithRef=(e)=>
-   {
-      e.preventDefault();
-      console.log(emailref.current);
-      alert(emailref.current.value);
-   }
-   
+  const handleSubmitWithoutRef = (e) => {
+    e.preventDefault();
+    console.log(e.target.elements.name.value);
+    alert(e.target.elements.name.value);
+  };
 
-   return(
-      <div>
+  const handleSubmitWithRef = (e) => {
+    e.preventDefault();
+    console.log(emailref.current);
+    alert(emailref.current.value);
+  };
 
-     <form onSubmit={handleSubmitWithoutRef}>
-        <input type="text"  name="name"defaultValue="without useref" />
+  return (
+    <div>
+      <form onSubmit={handleSubmitWithoutRef}>
+        <input type="text" name="name" defaultValue="without useref" />
         <button type="submit">Submit</button>
-     </form>
+      </form>
 
-     <form onSubmit={handleSubmitWithRef}>
+      <form onSubmit={handleSubmitWithRef}>
         <input type="name" ref={emailref} />
         <button type="submit">Submit</button>
-     </form>  
-     
-   </div>
-   )
-}
+      </form>
+    </div>
+  );
+};
 
 export default UncontrolledForm;

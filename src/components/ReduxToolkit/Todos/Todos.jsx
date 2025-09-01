@@ -1,16 +1,16 @@
-import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { addTodo, updateTodo, deleteTodo, toggleTodo } from "./TodoSlice";
+import React, { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { addTodo, updateTodo, deleteTodo, toggleTodo } from './TodoSlice';
 
 const Todos = () => {
-  const [text, setText] = useState("");
+  const [text, setText] = useState('');
   const [editingId, setEditingId] = useState(null);
-  const [edit, setEdit] = useState("");
+  const [edit, setEdit] = useState('');
   const dispatch = useDispatch();
   const { todos } = useSelector((state) => state.todos);
 
   const handleAdd = () => {
-    if (text.trim() === "") {
+    if (text.trim() === '') {
       return;
     }
 
@@ -22,7 +22,7 @@ const Todos = () => {
       })
     );
 
-    setText("");
+    setText('');
   };
 
   const handleEdit = (todo) => {
@@ -31,7 +31,7 @@ const Todos = () => {
   };
 
   const handleUpdate = () => {
-    if (edit.trim() === "") {
+    if (edit.trim() === '') {
       return;
     }
 
@@ -44,12 +44,12 @@ const Todos = () => {
     );
 
     setEditingId(null);
-    setEdit("");
+    setEdit('');
   };
 
   const cancelEdit = () => {
     setEditingId(null);
-    setEdit("");
+    setEdit('');
   };
 
   return (
@@ -83,7 +83,7 @@ const Todos = () => {
               <div>
                 <span
                   style={{
-                    textDecoration: todo.isCompleted ? "line-through" : "none",
+                    textDecoration: todo.isCompleted ? 'line-through' : 'none',
                   }}
                 >
                   {todo.activity}

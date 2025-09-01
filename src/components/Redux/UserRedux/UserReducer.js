@@ -1,4 +1,4 @@
-import { ADDUSER, EDITUSER, DELETEUSER } from "./UserTypes";
+import { ADDUSER, EDITUSER, DELETEUSER } from './UserTypes';
 
 const initialState = {
   usersDetails: [],

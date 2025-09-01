@@ -1,4 +1,4 @@
-import { INCREMENT, DECREMENT, RESET } from "./ActionTypes";
+import { INCREMENT, DECREMENT, RESET } from './ActionTypes';
 
 export const increment = (value) => ({ type: INCREMENT, payload: value });
 export const decrement = (value) => ({ type: DECREMENT, payload: value });
