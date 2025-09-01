@@ -1,7 +1,7 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 export const TodoSlice = createSlice({
-  name: "todos",
+  name: 'todos',
   initialState: {
     todos: [],
   },
@@ -33,7 +33,7 @@ export const TodoSlice = createSlice({
       const value = state.todos.find((item) => item.id === action.payload.id);
 
       state.todos = state.todos.map((todo) =>
-        todo.id == action.payload.id
+        todo.id === action.payload.id
           ? { ...todo, isCompleted: !value.isCompleted }
           : todo
       );

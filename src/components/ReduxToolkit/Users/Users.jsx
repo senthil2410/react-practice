@@ -1,12 +1,12 @@
-import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { addUser, deleteUser, editUser } from "./UserSlice";
+import React, { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { addUser, deleteUser, editUser } from './UserSlice';
 //import { addUser,deleteUser,editUser } from "../../Redux/UserRedux/UserCreators";
 
 const Users = () => {
   const [user, setUser] = useState({
-    name: "",
-    email: "",
+    name: '',
+    email: '',
   });
   const [editId, setEditId] = useState(null);
   const userDetails = useSelector((state) => state.users?.usersDetails || []);
@@ -40,19 +40,19 @@ const Users = () => {
         })
       );
     }
-    setUser({ name: "", email: "" });
+    setUser({ name: '', email: '' });
   };
   const formFields = [
     {
-      name: "name",
-      type: "text",
-      placeholder: "Enter the name",
+      name: 'name',
+      type: 'text',
+      placeholder: 'Enter the name',
       value: user.name,
     },
     {
-      name: "email",
-      type: "email",
-      placeholder: "Enter the email",
+      name: 'email',
+      type: 'email',
+      placeholder: 'Enter the email',
       value: user.email,
     },
   ];
@@ -79,12 +79,12 @@ const Users = () => {
             onChange={handleChange}
           />
         ))}
-        <button type="submit">{editId ? "Update-User" : "Add-User"}</button>
+        <button type="submit">{editId ? 'Update-User' : 'Add-User'}</button>
       </form>
       <table
         cellPadding="15px"
         cellSpacing="4px"
-        style={{ border: "4px solid black" }}
+        style={{ border: '4px solid black' }}
       >
         <thead>
           <tr>
@@ -116,6 +116,5 @@ const Users = () => {
     </div>
   );
 };
-
 
 export default Users;

@@ -1,7 +1,7 @@
-import React, { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchProduct } from "./ProductSlice";
-import { Link } from "react-router-dom";
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchProduct } from './ProductSlice';
+import { Link } from 'react-router-dom';
 
 const Product = () => {
   const dispatch = useDispatch();

@@ -1,13 +1,13 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from 'react';
 
-
-const Product=lazy(()=>new Promise((resolve) => {
-    setTimeout(()=>
-    {
-       resolve(import("./Products"))
-    },3000)
-}));
-
+const Product = lazy(
+  () =>
+    new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(import('./Products'));
+      }, 3000);
+    })
+);
 
 const CodeSpliting = () => {
   return (

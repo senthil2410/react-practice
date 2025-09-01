@@ -1,19 +1,14 @@
-import React from 'react'
+import React from 'react';
 
-const Child = ({handleIncrement,handleDecrement,user,setUser}) => {
-
-
-  const handleChange = (e) => 
-    {
-    setUser({ ...user, 
-            [e.target.name]: e.target.value 
-          });
-    };
+const Child = ({ handleIncrement, handleDecrement, user, setUser }) => {
+  const handleChange = (e) => {
+    setUser({ ...user, [e.target.name]: e.target.value });
+  };
 
   return (
     <div>
-       <button onClick={handleIncrement}>Increment</button> 
-       <button onClick={handleDecrement}>Decrement</button>
+      <button onClick={handleIncrement}>Increment</button>
+      <button onClick={handleDecrement}>Decrement</button>
 
       <form>
         <input
@@ -23,11 +18,9 @@ const Child = ({handleIncrement,handleDecrement,user,setUser}) => {
           value={user.username}
           onChange={handleChange}
         />
-       </form>
-
+      </form>
     </div>
-  )
-}
+  );
+};
 
-export default Child
-
+export default Child;

@@ -1,7 +1,7 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 export const CounterSlice = createSlice({
-  name: "counter",
+  name: 'counter',
   initialState: {
     count: 0,
   },

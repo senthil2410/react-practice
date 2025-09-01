@@ -1,110 +1,95 @@
-import axios from "axios";
-import React, { useEffect, useState } from "react";
+import axios from 'axios';
+import React, { useEffect, useState } from 'react';
 
-const Axios=()=>
-{
-   const [name,setName]=useState("");
-   const [userData,setUserData]=useState([]);
+const Axios = () => {
+  const [name, setName] = useState('');
+  const [userData, setUserData] = useState([]);
 
-   const api_url="https://jsonplaceholder.typicode.com/users";
+  const api_url = 'https://jsonplaceholder.typicode.com/users';
 
-   useEffect(()=>
-   {
-       const fetchUser=async()=>
-       {
-           try{
-            const response=await axios.get(api_url,{timeout:5000});
-            setUserData(response.data);        
-           }
-           catch(err)
-           {
-                if(err.code==="ECONNABORTED")
-                {
-                    console.log("Response time over")
-                }
-                else
-                {
-                    console.log("Error while Feching the data");
-                }
-           }
-
+  useEfect(() => {
+    const fetchUser = async () => {
+      try {
+        const response = await axios.get(api_url, { timeout: 5000 });
+        setUserData(response.data);
+      } catch (err) {
+        if (err.code === 'ECONNABORTED') {
+          console.log('Response time over');
+        } else {
+          console.log('Error while Feching the data');
         }
-        fetchUser();
+      }
+    };
+    fetchUser();
+  }, []);
 
-   },[])
+  const addUserData = async () => {
+    try {
+      await axios.post(
+        api_url,
+        {
+          name: name,
+        },
+        {
+          timeout: 5000,
+        }
+      );
 
-  const addUserData=async()=>
-   {
-       try{
-        
-         await axios.post(api_url,
-            {
-                name:name
-            },
-            {
-                timeout:5000,
-            },
-         )
+      console.log('User data is added sucessfully');
 
-         console.log("User data is added sucessfully");
+      setUserData((prev) => [
+        ...prev,
+        { id: prev.length + 1, name: name, email: 'kumar@gmail.com' },
+      ]);
+    } catch (err) {
+      if (err.code === 'ECONNABORTED') {
+        console.log('Response time over');
+      } else {
+        console.log('There is some error while posting the data in url');
+      }
+    }
+  };
 
-         setUserData((prev)=>[...prev,{id:prev.length+1,name:name,email:"kumar@gmail.com"}]);
-       }
-       catch(err)
-       {
-         if(err.code==="ECONNABORTED")
-         {
-            console.log("Response time over")
-         }
-         else{
-            console.log("There is some error while posting the data in url");
-         }
-       }
-   }
+  const deleteUser = async (id) => {
+    try {
+      await axios.delete(`${api_url}/${id}`, { timeout: 1000 });
+      console.log('User data is deleted sucessfully');
+      setUserData((prev) => prev.filter((user) => user.id !== id));
+    } catch (err) {
+      if (err.code === 'ECONNABORTED') {
+        console.log('Response time over');
+      } else {
+        console.log('There is some error while deleting the data in url');
+      }
+    }
+  };
 
-   const deleteUser=async(id)=>
-   {
-       try{
-        await axios.delete(`${api_url}/${id}`,{timeout:1000});
-        console.log("User data is deleted sucessfully");
-        setUserData(prev=>prev.filter(user=>user.id!==id));
-       }
-       catch(err)
-       {
-         if(err.code==="ECONNABORTED")
-         {
-            console.log("Response time over")
-         }
-         else{
-            console.log("There is some error while deleting the data in url");
-         }
-       }
-   }
+  return (
+    <div className="axios-container">
+      <h3>Axios Methods</h3>
 
-    return(
-        <div className="axios-container">
-            <h3>Axios Methods</h3>
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        placeholder="Enter the user name"
+      />
+      <button type="button" onClick={addUserData}>
+        Add User
+      </button>
 
-            <input type="text"
-                    value={name}
-                    onChange={(e)=>setName(e.target.value)}
-                    placeholder="Enter the user name"
-            />
-            <button type="button" onClick={addUserData}>Add User</button>
+      {userData.map((user) => (
+        <div key={user.id}>
+          <h3>Name :{user.name}</h3>
+          <p>Email :{user.email}</p>
 
-            {
-                userData.map((user)=>
-                (
-                    <div key={user.id}>
-                        <h3>Name :{user.name}</h3>
-                        <p>Email :{user.email}</p>
-                    
-                    <button type="button" onClick={()=>deleteUser(user.id)}>Delete-User</button>
-                    </div>
-                ))
-            }
+          <button type="button" onClick={() => deleteUser(user.id)}>
+            Delete-User
+          </button>
         </div>
-    )
-}
+      ))}
+    </div>
+  );
+};
 
 export default Axios;

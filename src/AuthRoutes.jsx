@@ -1,14 +1,14 @@
-import React from "react";
-import { AuthProvider } from "./components/context/AuthContext";
-import ProtectedRoute from "./ProtectedRoute";
-import { Route, Routes } from "react-router-dom";
-import Login from "./Login";
-import Dashboard from "./Dashboard";
-import { ThemeProvider } from "./components/context/ThemeContext";
-import Product from "./components/ReduxToolkit/Product/Product";
-import ProductDetails from "./components/ReduxToolkit/Product/ProductDetails";
-import Posts from "./components/ReduxToolkit/Posts/Posts";
-import Cart from "./components/ReduxToolkit/Card/Card";
+import React from 'react';
+import { AuthProvider } from './components/context/AuthContext';
+import ProtectedRoute from './ProtectedRoute';
+import { Route, Routes } from 'react-router-dom';
+import Login from './Login';
+import Dashboard from './Dashboard';
+import { ThemeProvider } from './components/context/ThemeContext';
+import Product from './components/ReduxToolkit/Product/Product';
+import ProductDetails from './components/ReduxToolkit/Product/ProductDetails';
+import Posts from './components/ReduxToolkit/Posts/Posts';
+import Cart from './components/ReduxToolkit/Card/Card';
 const AuthRoutes = () => {
   return (
     <AuthProvider>
@@ -19,15 +19,15 @@ const AuthRoutes = () => {
             path="/dashboard"
             element={
               <ProtectedRoute>
-                {" "}
-                <Dashboard />{" "}
+                {' '}
+                <Dashboard />{' '}
               </ProtectedRoute>
             }
           />
           <Route
             path="/admin"
             element={
-              <ProtectedRoute allowedroles={["admin"]}>
+              <ProtectedRoute allowedroles={['admin']}>
                 <h1>Welcome to Admin page</h1>
               </ProtectedRoute>
             }

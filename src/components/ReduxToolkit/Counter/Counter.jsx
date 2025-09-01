@@ -1,6 +1,6 @@
-import React, { useRef } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { decrement, increment, reset } from "./CounterSlice";
+import React, { useRef } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { decrement, increment, reset } from './CounterSlice';
 // import { increment } from "../../Redux/CounterRedux/ActionCreators";
 // import { decrement } from "../../Redux/CounterRedux/ActionCreators";
 // import { reset } from "../../Redux/CounterRedux/ActionCreators";

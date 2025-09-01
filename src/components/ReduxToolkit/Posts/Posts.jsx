@@ -1,7 +1,7 @@
-import React from "react";
-import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { addPost, deletePost } from "./PostSlice";
+import React from 'react';
+import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { addPost, deletePost } from './PostSlice';
 
 const Posts = () => {
   const dispatch = useDispatch();
@@ -9,13 +9,13 @@ const Posts = () => {
   const error = useSelector((state) => state.posts.error);
   const status = useSelector((state) => state.posts.status);
 
-  const [newPost, setNewPost] = useState({ title: "", body: "" });
+  const [newPost, setNewPost] = useState({ title: '', body: '' });
 
   const handlePost = () => {
     const { title, body } = newPost;
     if (title && body) {
-      dispatch(addPost({ title,body}));
-      setNewPost({ title: "", body: "" });
+      dispatch(addPost({ title, body }));
+      setNewPost({ title: '', body: '' });
     }
   };
 
@@ -47,8 +47,8 @@ const Posts = () => {
       />
       <button onClick={handlePost}>Add-Post</button>
 
-      {status === "pending" && <p>Loading...</p>}
-      {status === "failed" && <p>Error : {error}</p>}
+      {status === 'pending' && <p>Loading...</p>}
+      {status === 'failed' && <p>Error : {error}</p>}
 
       <div>
         {posts.length === 0 && <p>No post avaible</p>}
