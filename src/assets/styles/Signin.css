@@ -1,33 +1,28 @@
-*
-{
+* {
     box-sizing: border-box;
 }
 
-h2{
+h2 {
     text-align: center;
     color: #0d1b2a;
 }
 
-.signin
-{
+.signin {
     height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     background-color: #0d1b2a;
-
 }
 
-.signin__form
-{
+.signin__form {
     border: 2px solid rgb(7, 1, 39);
     padding: 20px;
     background-color: #e0e1dd;
     width: 33%;
 }
 
-.form__group
-{
+.form__group {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -36,22 +31,18 @@ h2{
     position: relative;
 }
 
-.form__input
-{
+.form__input {
     padding: 10px;
     width: 100%;
     border: none;
     border-radius: 10px;
 }
 
-.form__input:focus
-{
+.form__input:focus {
     background-color: #d3e1f5;
 }
 
-
-.signin__form__button
-{
+.signin__form__button {
     width: 100%;
     padding: 10px;
     border-radius: 10px;
@@ -59,17 +50,13 @@ h2{
     color: aliceblue;
     font-weight: bold;
     border: none;
-
 }
 
-
-.signin__form__button:hover
-{
-    background-color:#778da9;
+.signin__form__button:hover {
+    background-color: #778da9;
 }
 
-.form__error
-{
+.form__error {
     position: absolute;
     color: red;
     text-align: center;
@@ -78,10 +65,8 @@ h2{
     right: 0;
 }
 
-.signin__form form
-{
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
+.signin__form form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
 }
-

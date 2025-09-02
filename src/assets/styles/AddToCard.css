@@ -1,36 +1,33 @@
-*
-{
+* {
     box-sizing: border-box;
 }
 
-.addtocard-container
-{
+.addtocard-container {
     position: fixed;
     right: 0;
     top: 0;
     display: flex;
     flex-direction: column;
-    justify-items:end;
+    justify-items: end;
     align-items: end;
     width: fit-content;
-    height:100vh;
+    height: 100vh;
     background-color: rgba(128, 128, 128, 0.219);
 }
 
-.addtocard-container-image{
+.addtocard-container-image {
     display: flex;
     justify-content: center;
     max-width: 150px;
     max-height: 150px;
 }
-.addtocard-container-image img{
+.addtocard-container-image img {
     width: 50%;
 }
 
-.addtocard{
+.addtocard {
     padding: 10px;
-    border:  1px solid gray;
+    border: 1px solid gray;
     background-color: white;
     margin: 10px;
 }
-
