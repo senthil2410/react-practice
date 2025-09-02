@@ -40,57 +40,57 @@ const Signin = lazy(() => import('./components/Signin'));
 const Products = lazy(() => import('./components/Products'));
 
 const App = () => {
-  return (
-    <Router>
-      <CardProvider>
-        <Suspense fallback={<h1>Loading page....</h1>}>
-          <Routes>
-            <Route element={<AppLayout />}>
-              <Route path="/*" element={<AuthRoutes />} />
-              <Route path="/signup" element={<Signin />} />
-              <Route path="/product" element={<Products />} />
-              <Route path="/productdetail" element={<ProductDetails />} />
-              <Route path="/lazy" element={<CodeSpliting />} />
-              <Route
-                path="/error"
-                element={
-                  <ErrorBoundary>
-                    <ErrorComponent />
-                  </ErrorBoundary>
-                }
-              />
-              <Route path="/forwardref" element={<ParentComponent />} />
-              <Route path="/withoutjsx" element={<WithOutjsx />} />
-              <Route path="/portal" element={<Portal />} />
-              <Route path="/profiler" element={<Performance />} />
-              <Route path="/useref" element={<ImageScroller />} />
-              <Route path="/errordom" element={<ErrorDom />} />
-              <Route path="/uncontrolled" element={<FileSubmit />} />
-              <Route path="/uncontrolledform" element={<UncontrolledForm />} />
-              <Route path="/customelement" element={<CustomElement />} />
-              <Route path="/uselayout" element={<ChatApp />} />
-              <Route path="/usereducer" element={<Todo />} />
-              <Route path="/usetransition" element={<SearchProduct />} />
-              <Route path="/higherorder" element={<DisplayProduct />} />
-              <Route path="/liftstate" element={<Parent />} />
-              <Route path="/useeffect/logintime" element={<LoginTime />} />
-              <Route path="/errorboundry" element={<ErrorChecking />} />
-              <Route path="/usedefer" element={<FilteredProduct />} />
-              <Route path="useoptimistic" element={<OptimisticList />} />
-              <Route path="/axios" element={<Axios />} />
-              <Route path="/modal/alert" element={<AlertBox />} />
-              <Route path="/user" element={<User />} />
-              <Route path="/userdetails/:id" element={<UserDetails />} />
-              <Route path="/usetransitions" element={<Transitionhook />} />
-              <Route path="/todo/redux" element={<Todos />} />
-              <Route path="/counter/redux" element={<Counter />} />
-              <Route path="/user/redux" element={<Users />} />
-            </Route>
-          </Routes>
-        </Suspense>
-      </CardProvider>
-    </Router>
-  );
+    return (
+        <Router>
+            <CardProvider>
+                <Suspense fallback={<h1>Loading page....</h1>}>
+                    <Routes>
+                        <Route element={<AppLayout />}>
+                            <Route path='/*' element={<AuthRoutes />} />
+                            <Route path='/signup' element={<Signin />} />
+                            <Route path='/product' element={<Products />} />
+                            <Route path='/productdetail' element={<ProductDetails />} />
+                            <Route path='/lazy' element={<CodeSpliting />} />
+                            <Route
+                                path='/error'
+                                element={
+                                    <ErrorBoundary>
+                                        <ErrorComponent />
+                                    </ErrorBoundary>
+                                }
+                            />
+                            <Route path='/forwardref' element={<ParentComponent />} />
+                            <Route path='/withoutjsx' element={<WithOutjsx />} />
+                            <Route path='/portal' element={<Portal />} />
+                            <Route path='/profiler' element={<Performance />} />
+                            <Route path='/useref' element={<ImageScroller />} />
+                            <Route path='/errordom' element={<ErrorDom />} />
+                            <Route path='/uncontrolled' element={<FileSubmit />} />
+                            <Route path='/uncontrolledform' element={<UncontrolledForm />} />
+                            <Route path='/customelement' element={<CustomElement />} />
+                            <Route path='/uselayout' element={<ChatApp />} />
+                            <Route path='/usereducer' element={<Todo />} />
+                            <Route path='/usetransition' element={<SearchProduct />} />
+                            <Route path='/higherorder' element={<DisplayProduct />} />
+                            <Route path='/liftstate' element={<Parent />} />
+                            <Route path='/useeffect/logintime' element={<LoginTime />} />
+                            <Route path='/errorboundry' element={<ErrorChecking />} />
+                            <Route path='/usedefer' element={<FilteredProduct />} />
+                            <Route path='useoptimistic' element={<OptimisticList />} />
+                            <Route path='/axios' element={<Axios />} />
+                            <Route path='/modal/alert' element={<AlertBox />} />
+                            <Route path='/user' element={<User />} />
+                            <Route path='/userdetails/:id' element={<UserDetails />} />
+                            <Route path='/usetransitions' element={<Transitionhook />} />
+                            <Route path='/todo/redux' element={<Todos />} />
+                            <Route path='/counter/redux' element={<Counter />} />
+                            <Route path='/user/redux' element={<Users />} />
+                        </Route>
+                    </Routes>
+                </Suspense>
+            </CardProvider>
+        </Router>
+    );
 };
 
 export default App;
