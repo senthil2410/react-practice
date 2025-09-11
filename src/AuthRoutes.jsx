@@ -11,6 +11,7 @@ import Posts from './components/ReduxToolkit/Posts/Posts';
 import Cart from './components/ReduxToolkit/Card/Card';
 import User from './components/ReduxSaga/User/User';
 import Products from './components/ReduxSaga/Products/Products';
+import UserList from './components/Review/redux/UserList';
 const AuthRoutes = () => {
     return (
         <AuthProvider>
@@ -40,6 +41,7 @@ const AuthRoutes = () => {
                     <Route path='/redux/card' element={<Cart />} />
                     <Route path='/redux/user' element={<User />} />
                     <Route path='/redux/product' element={<Products />} />
+                    <Route path='/review/redux/user' element={<UserList />} />
                 </Routes>
             </ThemeProvider>
         </AuthProvider>
