@@ -11,6 +11,7 @@ import authReducer from './ReduxSaga/Slice/authSlice';
 import createSagaMiddleware from 'redux-saga';
 import rootSaga from './ReduxSaga/Sagas/rootSaga';
 import productReducer from './ReduxSaga/Slice/productSlice';
+import UserlistReducer from './Review/redux/UserlistSlice';
 
 const sagaMiddleware = createSagaMiddleware();
 
@@ -26,6 +27,7 @@ const Store = configureStore({
         card: cardReducer,
         auth: authReducer,
         product: productReducer,
+        userlist: UserlistReducer,
     },
     middleware: (getDefaultMiddleware) => {
         return getDefaultMiddleware({ thunk: false }).concat(sagaMiddleware);
