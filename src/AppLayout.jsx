@@ -6,7 +6,7 @@ const AppLayout = () => {
     return (
         <div style={{ display: 'flex', height: '100vh', flexDirection: 'column' }}>
             <header style={{ backgroundColor: 'gray', padding: '5px' }}>
-                <Header />
+                <Header /> 
             </header>
             <main style={{ flex: 1 }}>
                 <Outlet />

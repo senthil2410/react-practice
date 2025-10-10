@@ -12,6 +12,9 @@ import Cart from './components/ReduxToolkit/Card/Card';
 import User from './components/ReduxSaga/User/User';
 import Products from './components/ReduxSaga/Products/Products';
 import UserList from './components/Review/redux/UserList';
+import FilterEmployee from './components/Hooks/FilterEmployees';
+import FormValidation from './components/FormValidation/FormValidation';
+import UserProfile from './components/HOC/UserProfile';
 const AuthRoutes = () => {
     return (
         <AuthProvider>
@@ -22,8 +25,7 @@ const AuthRoutes = () => {
                         path='/dashboard'
                         element={
                             <ProtectedRoute>
-                                {' '}
-                                <Dashboard />{' '}
+                            <Dashboard />
                             </ProtectedRoute>
                         }
                     />
@@ -42,6 +44,9 @@ const AuthRoutes = () => {
                     <Route path='/redux/user' element={<User />} />
                     <Route path='/redux/product' element={<Products />} />
                     <Route path='/review/redux/user' element={<UserList />} />
+                    <Route path='/filteremployees' element={<FilterEmployee />} />
+                    <Route path='/formValidation' element={<FormValidation />} />
+                    <Route path='/userdetail/:userId' element={<UserProfile />} />
                 </Routes>
             </ThemeProvider>
         </AuthProvider>
