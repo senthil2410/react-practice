@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { AuthProvider } from './components/context/AuthContext';
 import ProtectedRoute from './ProtectedRoute';
 import { Route, Routes } from 'react-router-dom';
@@ -14,18 +14,26 @@ import Products from './components/ReduxSaga/Products/Products';
 import UserList from './components/Review/redux/UserList';
 import FilterEmployee from './components/Hooks/FilterEmployees';
 import FormValidation from './components/FormValidation/FormValidation';
-import UserProfile from './components/HOC/UserProfile';
+import UserDataErrorBoundary from './components/ErrorHandling/ErrorBoundary';
+import ProtectedRouteJwt from './ProtectedRoutesJwt';
+import UpdateProduct from './components/Backend/UpdateProducts';
+import ProductList from './components/Backend/ProductList';
+import TodoApp from './components/TodoApp';
+import Layout from './components/Hooks/Layout';
+const UserProfile = lazy(() => import('./components/HOC/UserProfile'));
+
 const AuthRoutes = () => {
     return (
         <AuthProvider>
             <ThemeProvider>
+                 <Suspense fallback={<div>Loading...</div>}>
                 <Routes>
                     <Route path='/login' element={<Login />} />
                     <Route
                         path='/dashboard'
                         element={
                             <ProtectedRoute>
-                            <Dashboard />
+                                <Dashboard />
                             </ProtectedRoute>
                         }
                     />
@@ -46,8 +54,27 @@ const AuthRoutes = () => {
                     <Route path='/review/redux/user' element={<UserList />} />
                     <Route path='/filteremployees' element={<FilterEmployee />} />
                     <Route path='/formValidation' element={<FormValidation />} />
-                    <Route path='/userdetail/:userId' element={<UserProfile />} />
+                    <Route
+                        path='/userdetail/:userId'
+                        element={
+                            <UserDataErrorBoundary>
+                                <UserProfile />{' '}
+                            </UserDataErrorBoundary>
+                        }
+                    />
+                    <Route path='/todoapp' element={<TodoApp />} />
+                    <Route
+                        path='/backend/updateproducts/:id'
+                        element={
+                            <ProtectedRouteJwt allowedroles={["admin"]}>
+                                <UpdateProduct />
+                            </ProtectedRouteJwt>
+                        }
+                    />
+                     <Route path='/backend/products' element={<ProductList/>} />
+                     <Route path='/layouteffect' element={<Layout />} />
                 </Routes>
+                </Suspense>
             </ThemeProvider>
         </AuthProvider>
     );
