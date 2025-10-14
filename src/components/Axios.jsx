@@ -1,13 +1,17 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 
+
 const Axios = () => {
     const [name, setName] = useState('');
     const [userData, setUserData] = useState([]);
 
+    const[email,setEmail]=useState('');
+    const[password,setPassword]=useState('');
+
     const api_url = 'https://jsonplaceholder.typicode.com/users';
 
-    useEfect(() => {
+    useEffect(() => {
         const fetchUser = async () => {
             try {
                 const response = await axios.get(api_url, { timeout: 5000 });
@@ -64,6 +68,80 @@ const Axios = () => {
         }
     };
 
+    const axiosInstance=axios.create({
+        baseURL:"http://localhost:8000/puser",
+        timeout:10000,
+    });
+
+    axiosInstance.interceptors.request.use((config)=>
+    {
+        const token=localStorage.getItem('token');
+
+        if(token)
+        {
+            config.headers['Authorization']=`Bearer ${token}`
+        }
+
+        return config;
+    },
+    (error)=>
+    {
+        return Promise.reject(error)
+    }
+   )
+
+   axiosInstance.interceptors.response.use((response)=>
+    {
+        return response
+    },
+    (error)=>
+    {
+        if(error.response)
+        {
+            const { status } = error.response;
+
+            if (status === 401) {
+                console.warn('Unauthorized');
+                localStorage.removeItem('token');
+                 window.location.href = '/axios';
+            }
+            
+        }
+    }
+     )
+    
+
+    const handleSubmit=async(e)=>
+    {
+        try
+        {
+        e.preventDefault();
+        const response = await axiosInstance.post('/login', { email, password });
+        console.log(response.data)
+       const { token } = response.data.result;
+        localStorage.setItem('token', token);
+        }
+        catch(err)
+        {
+         console.log(err)
+        }
+    }
+
+    const getUsers=async()=>
+    {
+        try{
+           const response = await axiosInstance.get('/getuserdetails');
+           console.log(response.data.result.users);
+        }
+        catch(err)
+        {
+            console.log("Error",err);
+
+        }
+    }
+
+    getUsers();
+
     return (
         <div className='axios-container'>
             <h3>Axios Methods</h3>
@@ -88,6 +166,26 @@ const Axios = () => {
                     </button>
                 </div>
             ))}
+
+            <form onSubmit={handleSubmit}>
+                <input
+                 type='email'
+                 placeholder='Enter the email'
+                 value={email}
+                 onChange={(e)=>setEmail(e.target.value)}
+                 />
+
+                 <input
+                  type='password'
+                  placeholder='Enter the password'
+                  value={password}
+                  onChange={(e)=>setPassword(e.target.value)}
+                  />
+
+                  <button type='submit'>Login</button>
+            </form>
+
+
         </div>
     );
 };

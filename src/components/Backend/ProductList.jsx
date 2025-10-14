@@ -1,27 +1,37 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
-const ProductList=()=>
+const ProductList=({products,error})=>
 {
-    const[products,setProducts]=useState([]);
+    
+    // const[products,setProducts]=useState([]);
 
-    useEffect(()=>
+    // useEffect(()=>
+    // {
+    //     const fetchProducts=async()=>
+    //     {
+    //         try{
+    //            const res = await axios.get("http://localhost:8000/product/allproducts");
+    //            setProducts(res.data.result.allProducts);
+
+    //         }
+    //         catch(err)
+    //         {
+    //             console.error("Error fetching products", err);
+    //         }
+    //     }
+    //     fetchProducts()
+    // },[])
+
+    if(error)
     {
-        const fetchProducts=async()=>
-        {
-            try{
-               const res = await axios.get("http://localhost:8000/product/allproducts");
-               setProducts(res.data.result.allProducts);
-
-            }
-            catch(err)
-            {
-                console.error("Error fetching products", err);
-            }
-        }
-        fetchProducts()
-    },[])
-
+        return <h1>{error}</h1>
+    }
+     if (!products || products.length === 0) 
+    {
+        return <p>No products found.</p>;
+    }
+        
     return(
         <ul>
             {products.map(product=>
@@ -29,7 +39,7 @@ const ProductList=()=>
                     <li key={product._id}>
                         <h4>{product.name}</h4>
                         <p>Price:{product.price}</p>
-                        <p>Error:{product.category}</p>
+                        <p>Category:{product.category}</p>
                     </li>
 
                ))}
