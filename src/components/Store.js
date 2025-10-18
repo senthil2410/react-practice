@@ -8,6 +8,7 @@ import ProductReducer from './ReduxToolkit/Slice/ProductSlice';
 import postsReducer from './ReduxToolkit/Slice/PostSlice';
 import cardReducer from './ReduxToolkit/Slice/CardSlice';
 import authReducer from './ReduxSaga/Slice/authSlice';
+import productCardReducer from './ReduxToolkit/Slice/ProductCartSlice';
 import createSagaMiddleware from 'redux-saga';
 import rootSaga from './ReduxSaga/Sagas/rootSaga';
 import productReducer from './ReduxSaga/Slice/productSlice';
@@ -28,12 +29,10 @@ const Store = configureStore({
         auth: authReducer,
         product: productReducer,
         userlist: UserlistReducer,
+        productCards: productCardReducer,
     },
-    middleware: (getDefaultMiddleware) => {
-        return getDefaultMiddleware({ thunk: false }).concat(sagaMiddleware);
-    },
+    middleware:  (getDefaultMiddleware) => getDefaultMiddleware(),
 });
 
-sagaMiddleware.run(rootSaga);
 
 export default Store;
