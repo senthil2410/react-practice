@@ -21,6 +21,9 @@ import ProductList from './components/Backend/ProductList';
 import TodoApp from './components/TodoApp';
 import Layout from './components/Hooks/Layout';
 import FilterProducts from './components/Backend/FilterProducts';
+import PostDashboard from './pages/PostDashboardPage';
+import ProductCardPage from './pages/ProductCartPage';
+
 const UserProfile = lazy(() => import('./components/HOC/UserProfile'));
 
 const AuthRoutes = () => {
@@ -75,6 +78,8 @@ const AuthRoutes = () => {
                      <Route path='/backend/products' element={<ProductList/>} />
                      <Route path='/layouteffect' element={<Layout />} />
                      <Route path='/filterproduct' element={<FilterProducts />} />
+                     <Route path="/postdashboard" element={<PostDashboard />} />
+                     <Route path="product/card" element={<ProductCardPage />} />
                 </Routes>
                 </Suspense>
             </ThemeProvider>
