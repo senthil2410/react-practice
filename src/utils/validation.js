@@ -25,7 +25,7 @@ export const validation = (field, value) => {
             }
             const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
             if (!passwordRegex.test(value)) {
-                return 'Inavlid password';
+                return 'Invalid password';
             }
             return '';
 

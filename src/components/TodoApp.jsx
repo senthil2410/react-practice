@@ -1,6 +1,6 @@
 import React, { useReducer, useState } from "react";
 
-const reducer=(todos,action)=>
+export const reducer=(todos,action)=>
 {
       switch(action.type)
       {
