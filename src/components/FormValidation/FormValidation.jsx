@@ -54,10 +54,11 @@ const FormValidation = () => {
                 errorData[name]=error;
             }
         })
+        setErrors(errorData); 
 
         if(Object.keys(errorData).length===0)
         {
-            alert("Forms Submittted");
+            alert("Forms Submitted");
             setStoredValue({name:formData.email})
 
         }
