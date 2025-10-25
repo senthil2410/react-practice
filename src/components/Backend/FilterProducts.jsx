@@ -56,7 +56,7 @@ const FilterProducts=()=>
         catch(err){
             setProducts([]);
             setError('Internal Server Error');
-            console.error(err);
+            //console.error(err);
         }
     }
     console.log(products);

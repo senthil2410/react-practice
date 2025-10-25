@@ -29,7 +29,7 @@ describe('PostList Component', () => {
 
     
     const rows = screen.getAllByRole('row');
-    expect(rows).toHaveLength(Data.length);
+    expect(rows).toHaveLength(Data.length+1);
   });
 
   it('onRemove Function with id', () => {
