@@ -7,11 +7,17 @@ export default [
         ignores: ['node_modules/**', 'dist/**'],
 
         files: ['**/*.js', '**/*.jsx'],
+
         languageOptions: {
             globals: {
                 window: 'readonly',
                 document: 'readonly',
+                navigator:'readonly',
+                describe: 'readonly',
+                test: 'readonly',
+                expect: 'readonly',
             },
+        
             ecmaVersion: 2021,
             sourceType: 'module',
             parserOptions: {

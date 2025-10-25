@@ -16,8 +16,8 @@ const useFetch = (url, id) => {
                 setData(response.data);
                 setError(null);
             } catch (err) {
-                console.error(err);
-                setError('Threre is some error in api ');
+            
+                setError('There is some error in api ');
             }
         };
         fetchdata();
