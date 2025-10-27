@@ -29,7 +29,7 @@ const Login = () => {
         if (sucess) {
             navigate('/dashboard');
         } else {
-            alert('Inavlid credientails');
+            alert('Invalid credientails');
         }
     };
 
@@ -56,12 +56,13 @@ const Login = () => {
                 height: '100vh',
             }}
         >
-            <button type='button' onClick={toggleTheme}>
+            <button type='button' onClick={toggleTheme} aria-label="theme" >
                 theme
             </button>
-            <form onSubmit={handleSubmit}>
-                {formdata.map((form) => (
+            <form onSubmit={handleSubmit} aria-label='login-form'>
+                {formdata.map((form,index) => (
                     <input
+                        key={index}
                         name={form.name}
                         type={form.type}
                         placeholder={form.placeholder}

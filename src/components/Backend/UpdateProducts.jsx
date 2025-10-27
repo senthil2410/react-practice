@@ -59,7 +59,7 @@ const UpdateProduct = () =>
 
     return (
         <div>
-            <form onSubmit={handleUpdate}>
+            <form onSubmit={handleUpdate} aria-label='update-product'>
                 {inputFields.map(({ name, label, type }) => (
                        
                         <input
