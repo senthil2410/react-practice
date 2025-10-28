@@ -24,7 +24,7 @@ const Transitionhook = () => {
     return (
         <div>
             <h3>Use Transition -Multiple items </h3>
-            <input type='text' value={name} onChange={handleChange} />
+            <input type='text' placeholder='Enter text' value={name} onChange={handleChange} />
 
             {isPending ? (
                 <h1>Loading....</h1>

@@ -23,6 +23,7 @@ import Layout from './components/Hooks/Layout';
 import FilterProducts from './components/Backend/FilterProducts';
 import PostDashboard from './pages/PostDashboardPage';
 import ProductCardPage from './pages/ProductCartPage';
+import LoginForm from './components/FormIk/LoginForm';
 
 const UserProfile = lazy(() => import('./components/HOC/UserProfile'));
 
@@ -80,6 +81,7 @@ const AuthRoutes = () => {
                      <Route path='/filterproduct' element={<FilterProducts />} />
                      <Route path="/postdashboard" element={<PostDashboard />} />
                      <Route path="product/card" element={<ProductCardPage />} />
+                     <Route path='/formik' element={<LoginForm />} />
                 </Routes>
                 </Suspense>
             </ThemeProvider>

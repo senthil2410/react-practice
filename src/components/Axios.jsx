@@ -68,47 +68,47 @@ const Axios = () => {
         }
     };
 
-    const axiosInstance=axios.create({
-        baseURL:"http://localhost:8000/puser",
-        timeout:10000,
-    });
+//     const axiosInstance=axios.create({
+//         baseURL:"http://localhost:8000/puser",
+//         timeout:10000,
+//     });
 
-    axiosInstance.interceptors.request.use((config)=>
-    {
-        const token=localStorage.getItem('token');
+//     axiosInstance.interceptors.request.use((config)=>
+//     {
+//         const token=localStorage.getItem('token');
 
-        if(token)
-        {
-            config.headers['Authorization']=`Bearer ${token}`
-        }
+//         if(token)
+//         {
+//             config.headers['Authorization']=`Bearer ${token}`
+//         }
 
-        return config;
-    },
-    (error)=>
-    {
-        return Promise.reject(error)
-    }
-   )
+//         return config;
+//     },
+//     (error)=>
+//     {
+//         return Promise.reject(error)
+//     }
+//    )
 
-   axiosInstance.interceptors.response.use((response)=>
-    {
-        return response
-    },
-    (error)=>
-    {
-        if(error.response)
-        {
-            const { status } = error.response;
+//    axiosInstance.interceptors.response.use((response)=>
+//     {
+//         return response
+//     },
+//     (error)=>
+//     {
+//         if(error.response)
+//         {
+//             const { status } = error.response;
 
-            if (status === 401) {
-                console.warn('Unauthorized');
-                localStorage.removeItem('token');
-                 window.location.href = '/axios';
-            }
+//             if (status === 401) {
+//                 console.warn('Unauthorized');
+//                 localStorage.removeItem('token');
+//                  window.location.href = '/axios';
+//             }
             
-        }
-    }
-     )
+//         }
+//     }
+//      )
     
 
     const handleSubmit=async(e)=>
@@ -140,7 +140,7 @@ const Axios = () => {
         }
     }
 
-    getUsers();
+    //getUsers();
 
     return (
         <div className='axios-container'>
