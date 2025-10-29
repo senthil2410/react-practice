@@ -2,15 +2,29 @@ import React from "react";
 import Axios from "../Axios";
 import axios from "axios";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { wait } from "@testing-library/user-event/dist/cjs/utils/index.js";
 
 
 jest.mock('axios');
 
+
 describe("Axios Component",()=>
 {
+    let mockAxiosInstance;
     beforeEach(()=>
     {
         jest.clearAllMocks();
+        mockAxiosInstance = {
+        get: jest.fn(),
+        post: jest.fn(),
+        Delete:jest.fn(),
+        interceptors: {
+        request: { use: jest.fn() },
+        response: { use: jest.fn() },
+      },
+    };
+
+    axios.create.mockReturnValue(mockAxiosInstance);
     })
 
 
@@ -178,6 +192,7 @@ describe("Axios Component",()=>
 
     })
 
+
      test("Returns the timeout error when deleting users",async ()=>
     {
         jest.useFakeTimers();
@@ -209,5 +224,84 @@ describe("Axios Component",()=>
          jest.useRealTimers()
 
     })
+    
+    test("Should show common Error while deleting User  data",async()=>
+    {
+        const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
+        axios.get.mockResolvedValueOnce({data: [{ id: 1, name: 'Senthil', email: 'senthil@gmail.com' }] });
+        axios.delete.mockRejectedValueOnce(new Error("There is some error while deleting the data in url"));
 
-})
+        render (<Axios api_url={api_url}/>);
+
+        const deleteButton=await screen.findByText('Delete-User');
+        fireEvent.click(deleteButton);
+
+         await waitFor(() => {
+          expect(consoleSpy).toHaveBeenCalledWith('There is some error while deleting the data in url');
+        });
+
+         expect(axios.delete).toHaveBeenCalledWith(`${api_url}/1`, { timeout: 1000 });
+
+         consoleSpy.mockRestore();
+        
+    })
+
+    test("return successful form submission",async()=>
+    {
+      
+        const mockResponse={
+            data:{
+                result:{
+                    token:"mockToken"
+                }
+            }
+        };
+
+        mockAxiosInstance.post.mockResolvedValueOnce(mockResponse);
+
+        render(<Axios />);
+
+        fireEvent.change(screen.getByPlaceholderText(/enter the email/i),{
+            target:{value:"senthil@gmail.com"}
+        })
+
+        fireEvent.change(screen.getByPlaceholderText(/enter the password/i),{
+            target:{value:"Senthil1@"}
+        })
+
+        fireEvent.click(screen.getByRole("button",{name:/login/i}));
+
+        await waitFor(()=>
+        {
+            expect(mockAxiosInstance.post).toHaveBeenCalledWith("/login",{
+                email:"senthil@gmail.com",
+                password:"Senthil1@"
+            })
+
+        })
+        expect(localStorage.getItem("token")).toBe("mockToken");
+    })
+
+    test("return failure form submission",async()=>
+    {
+        mockAxiosInstance.post.mockRejectedValueOnce(new Error("Login failed"));
+
+        render(<Axios />);
+
+        fireEvent.change(screen.getByPlaceholderText(/enter the email/i),{
+            target:{value:"senthil@gmail"}
+        })
+
+        fireEvent.change(screen.getByPlaceholderText(/enter the password/i),{
+            target:{value:"123"}
+        })
+
+        fireEvent.click(screen.getByRole("button",{name:/login/i}));
+
+        await waitFor(()=>
+       {
+        expect(screen.getByTestId('error')).toHaveTextContent("Login Failed");
+       })
+    })
+
+});

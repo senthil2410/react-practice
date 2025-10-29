@@ -8,13 +8,18 @@ const Axios = () => {
 
     const[email,setEmail]=useState('');
     const[password,setPassword]=useState('');
+    const[error,setError]=useState("");
+
+    const[users,setUsers]=useState({name:"",email:""});
 
     const api_url = 'https://jsonplaceholder.typicode.com/users';
+
+    const publicaxios=axios;
 
     useEffect(() => {
         const fetchUser = async () => {
             try {
-                const response = await axios.get(api_url, { timeout: 5000 });
+                const response = await publicaxios.get(api_url, { timeout: 5000 });
                 setUserData(response.data);
             } catch (err) {
                 if (err.code === 'ECONNABORTED') {
@@ -25,11 +30,11 @@ const Axios = () => {
             }
         };
         fetchUser();
-    }, []);
+    }, [publicaxios]);
 
     const addUserData = async () => {
         try {
-            await axios.post(
+            await publicaxios.post(
                 api_url,
                 {
                     name: name,
@@ -54,9 +59,10 @@ const Axios = () => {
         }
     };
 
-    const deleteUser = async (id) => {
+    const deleteUser = async (id) => 
+    {
         try {
-            await axios.delete(`${api_url}/${id}`, { timeout: 1000 });
+            await publicaxios.delete(`${api_url}/${id}`, { timeout: 1000 });
             console.log('User data is deleted sucessfully');
             setUserData((prev) => prev.filter((user) => user.id !== id));
         } catch (err) {
@@ -68,48 +74,47 @@ const Axios = () => {
         }
     };
 
-//     const axiosInstance=axios.create({
-//         baseURL:"http://localhost:8000/puser",
-//         timeout:10000,
-//     });
-
-//     axiosInstance.interceptors.request.use((config)=>
-//     {
-//         const token=localStorage.getItem('token');
-
-//         if(token)
-//         {
-//             config.headers['Authorization']=`Bearer ${token}`
-//         }
-
-//         return config;
-//     },
-//     (error)=>
-//     {
-//         return Promise.reject(error)
-//     }
-//    )
-
-//    axiosInstance.interceptors.response.use((response)=>
-//     {
-//         return response
-//     },
-//     (error)=>
-//     {
-//         if(error.response)
-//         {
-//             const { status } = error.response;
-
-//             if (status === 401) {
-//                 console.warn('Unauthorized');
-//                 localStorage.removeItem('token');
-//                  window.location.href = '/axios';
-//             }
-            
-//         }
-//     }
-//      )
+    const axiosInstance=axios.create({
+            baseURL:"http://localhost:8000/puser",
+            timeout:10000,
+        });
     
+        axiosInstance.interceptors.request.use((config)=>
+        {
+            const token=localStorage.getItem('token');
+    
+            if(token)
+            {
+                config.headers['Authorization']=`Bearer ${token}`
+            }
+    
+            return config;
+        },
+        (error)=>
+        {
+            return Promise.reject(error)
+        }
+       )
+    
+       axiosInstance.interceptors.response.use((response)=>
+        {
+            return response
+        },
+        (error)=>
+        {
+            if(error.response)
+            {
+                const { status } = error.response;
+    
+                if (status === 401) {
+                    console.warn('Unauthorized');
+                    localStorage.removeItem('token');
+                     window.location.href = '/axios';
+                }
+                
+            }
+        }
+         )
 
     const handleSubmit=async(e)=>
     {
@@ -118,12 +123,13 @@ const Axios = () => {
         e.preventDefault();
         const response = await axiosInstance.post('/login', { email, password });
         console.log(response.data)
-       const { token } = response.data.result;
+        const { token } = response.data.result;
         localStorage.setItem('token', token);
         }
         catch(err)
         {
          console.log(err)
+         setError("Login Failed");
         }
     }
 
@@ -136,11 +142,10 @@ const Axios = () => {
         catch(err)
         {
             console.log("Error",err);
-
         }
     }
 
-    //getUsers();
+    
 
     return (
         <div className='axios-container'>
@@ -184,8 +189,9 @@ const Axios = () => {
 
                   <button type='submit'>Login</button>
             </form>
+            {error&&<p data-testid="error">{error}</p>}
 
-
+            <button onClick={getUsers}>GET-USERS</button>
         </div>
     );
 };
