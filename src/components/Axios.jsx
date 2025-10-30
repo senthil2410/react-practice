@@ -10,7 +10,7 @@ const Axios = () => {
     const[password,setPassword]=useState('');
     const[error,setError]=useState("");
 
-    const[users,setUsers]=useState({name:"",email:""});
+    const [users,setUsers]=useState([]);
 
     const api_url = 'https://jsonplaceholder.typicode.com/users';
 
@@ -109,10 +109,11 @@ const Axios = () => {
                 if (status === 401) {
                     console.warn('Unauthorized');
                     localStorage.removeItem('token');
-                     window.location.href = '/axios';
+                    window.location.href = '/axios';
                 }
                 
             }
+            return Promise.reject(error);
         }
          )
 
@@ -137,6 +138,7 @@ const Axios = () => {
     {
         try{
            const response = await axiosInstance.get('/getuserdetails');
+           setUsers(response.data.result.users); 
            console.log(response.data.result.users);
         }
         catch(err)
@@ -144,8 +146,6 @@ const Axios = () => {
             console.log("Error",err);
         }
     }
-
-    
 
     return (
         <div className='axios-container'>
@@ -192,6 +192,16 @@ const Axios = () => {
             {error&&<p data-testid="error">{error}</p>}
 
             <button onClick={getUsers}>GET-USERS</button>
+
+            <h2>Users List </h2>
+            <ul>
+                {users.map((user) => (
+                <li key={user._id}>
+                    <p>{user.name}</p>
+                    <p>{user.email}</p>
+                </li>
+                ))}
+            </ul>
         </div>
     );
 };
