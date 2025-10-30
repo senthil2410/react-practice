@@ -12,7 +12,7 @@ export const getCardDetails=createAsyncThunk(
 
 const productCardSlice=createSlice(
     {
-        name:"productcards",
+        name:"productCards",
         initialState:{
             items:[],   
             loading:false,

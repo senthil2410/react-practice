@@ -26,8 +26,6 @@ describe("Axios Component",()=>
 
     axios.create.mockReturnValue(mockAxiosInstance);
     })
-
-
     afterEach(()=>
     {
      
@@ -302,6 +300,41 @@ describe("Axios Component",()=>
        {
         expect(screen.getByTestId('error')).toHaveTextContent("Login Failed");
        })
-    })
+    });
 
-});
+    test("renders user data  from backend", async () => {
+        const user = { _id: "1", name: "Senthil", email: "senthil@gamil.com" };
+        
+        mockAxiosInstance.get.mockResolvedValue({
+            data: { result: { users: [user] } },
+        });
+
+        render(<Axios />);
+
+        
+        fireEvent.click(screen.getByText("GET-USERS")); 
+  
+        expect(await screen.findByText("Senthil")).toBeInTheDocument();
+        expect(await screen.findByText("senthil@gamil.com")).toBeInTheDocument();
+    });
+
+   
+    test("return errors if user data fetching fails in backend", async () => {
+        const error = new Error("Network Error");
+
+        mockAxiosInstance.get.mockRejectedValue(error);
+
+        const consoleSpy = jest.spyOn(console, "log").mockImplementation();
+
+        render(<Axios/>);
+
+        fireEvent.click(screen.getByText("GET-USERS"));
+
+        await waitFor(() => {
+            expect(consoleSpy).toHaveBeenCalledWith("Error", error);
+        });
+
+        consoleSpy.mockRestore();
+    });
+
+})
